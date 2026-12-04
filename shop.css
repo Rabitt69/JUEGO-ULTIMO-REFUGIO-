@@ -1,0 +1,138 @@
+/* ===== BLOQUE: TIENDA ===== */
+#money{display:block;font-style:normal;margin-top:6px;color:var(--gold-soft);letter-spacing:2px;font-size:13px}
+#money b{font-size:17px;margin-left:4px}
+
+.shop-panel{
+  width:min(980px,96vw);max-height:92vh;display:flex;flex-direction:column;
+  background:rgba(9,15,17,.94);border:1px solid #46544c;box-shadow:0 20px 80px #000a;
+}
+.shop-head{display:flex;justify-content:space-between;align-items:flex-end;padding:26px 32px 14px}
+.shop-head h2{margin:6px 0 0;font-size:40px;letter-spacing:4px;color:#e5e9df}
+.credits{text-align:right;color:#c6b983;letter-spacing:3px;font-size:11px}
+.credits b{display:block;font-size:38px;color:var(--gold-soft);letter-spacing:1px;line-height:1.1}
+
+.shop-tabs{display:flex;gap:2px;padding:0 32px;border-bottom:1px solid #34413b}
+.shop-tabs button{background:#16201c;color:#9fb0a4;padding:13px 22px;font-size:12px}
+.shop-tabs button:hover{background:#1f2c27}
+.shop-tabs button.on{background:var(--accent);color:#fff}
+
+.shop-body{padding:22px 32px;overflow-y:auto;min-height:280px}
+.shop-body h3{margin:6px 0 12px;font-size:12px;letter-spacing:3px;color:#9cae9e;font-weight:normal}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-bottom:22px}
+.card{background:#111a17;border:1px solid #2f3d36;padding:15px 16px;display:flex;flex-direction:column;gap:7px}
+.card.maxed{border-color:#5b7a52}
+.card h4{margin:0;font-size:14px;letter-spacing:2px;color:#e5e9df;display:flex;justify-content:space-between;align-items:center}
+.card p{margin:0;font-size:12.5px;color:#9fb0a4;line-height:1.45}
+.card .now{font-size:12.5px;color:#d8dfd5}
+.card .now em{font-style:normal;color:var(--gold-soft)}
+.pips{letter-spacing:3px;color:var(--gold-soft);font-size:13px}
+.pips i{font-style:normal;color:#3d4a43}
+.buy{padding:10px 14px;font-size:12px;margin-top:auto}
+.buy.can{background:#3f7a4a}
+.buy.can:hover{background:#4f9459}
+.buy.no{background:#3a4440;color:#8a968e;cursor:not-allowed}
+.buy.max{background:#2d3a2c;color:#8fb485;cursor:default}
+
+.ammo-row{display:grid;grid-template-columns:150px 1fr auto auto;gap:12px;align-items:center;
+  background:#111a17;border:1px solid #2f3d36;padding:11px 14px;margin-bottom:8px}
+.ammo-row b{letter-spacing:2px;font-size:13px}
+.ammo-bar{height:8px;background:#202a26;position:relative}
+.ammo-bar i{display:block;height:100%;background:#c9a64a}
+.ammo-row small{display:block;margin-top:5px;color:#8a968e;font-size:11px}
+.ammo-row .buy{margin:0;white-space:nowrap}
+.locked{opacity:.45}
+
+.chips{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.chips button{background:#16201c;color:#b9c6bc;padding:9px 14px;font-size:12px}
+.chips button.on{background:var(--accent);color:#fff}
+.chips button:hover{background:#27352f}
+.chips button.on:hover{background:var(--accent-hi)}
+
+.shop-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px 32px 22px;border-top:1px solid #34413b}
+#shopMsg{letter-spacing:2px;font-size:13px;min-height:1.2em}
+#shopMsg.ok{color:#8fd19a}
+#shopMsg.bad{color:#e08b7e}
+
+@media(max-width:700px){
+  .shop-head,.shop-body,.shop-foot,.shop-tabs{padding-left:14px;padding-right:14px}
+  .shop-tabs button{padding:11px 10px;font-size:11px}
+  .ammo-row{grid-template-columns:1fr 1fr;}
+}
+.note{font-size:13px;color:#9fb0a4;margin:0 0 14px;line-height:1.5}
+.note b{color:var(--gold-soft)}
+.swatches{display:inline-flex;gap:3px}.sw{display:inline-block;width:14px;height:14px;border:1px solid #0008}
+
+/* Mercader V3 — actualización exclusivamente visual. */
+#shop {background:rgba(4,10,9,.74);backdrop-filter:blur(5px)}
+#shop .shop-panel {width:min(1280px,95vw);min-height:min(650px,88vh);max-height:94vh;position:relative;background:linear-gradient(180deg,rgba(7,15,15,.30),#0a1212 43%),url('../assets/ui/bosque.webp') center top/100% auto no-repeat,#0a1212;border:1px solid #52625b;box-shadow:0 24px 80px #000b;color:#e5e9df}
+#shop .shop-head {padding:28px 34px 20px;align-items:center;background:linear-gradient(90deg,#091313d9,transparent 78%)}
+#shop .shop-head h2 {font-size:clamp(28px,4vw,48px);letter-spacing:5px}
+#shop .credits {border:1px solid #65705b;background:#0c1715c9;padding:10px 18px;min-width:120px}
+#shop .credits b {color:var(--gold-soft);font-variant-numeric:tabular-nums}
+#shop .shop-tabs {gap:4px;padding:0 34px;border-bottom-color:#506059;flex-wrap:wrap}
+#shop .shop-tabs button {background:#162420dc;border:1px solid #3d4c45;border-bottom:0;min-height:43px;transition:background .15s,color .15s}
+#shop .shop-tabs button.on {background:var(--accent);border-color:var(--accent-hi);color:#fff}
+#shop .shop-body {flex:1;padding:24px 34px;scrollbar-color:#53655b #101a18}
+#shop .shop-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#shop .card {background:linear-gradient(120deg,#1b2a24e8,#101b19e8);border-color:#46574e;padding:17px;min-height:106px;transition:border-color .15s,background .15s;position:relative;overflow:hidden}
+#shop .card:hover {border-color:#8b9b84;background:linear-gradient(120deg,#25372ee8,#14201de8)}
+#shop .card h4 {font-size:15px;letter-spacing:1.6px;min-height:20px}
+#shop .card p {color:#bdc9bf}
+#shop .card .now {color:#d3dbd1}
+#shop .buy.can {background:var(--accent);color:#fff;border:1px solid var(--accent-hi)}
+#shop .buy.can:hover {background:var(--accent-hi)}
+#shop .buy.no,#shop .buy.max {border:1px solid #46554e}
+#shop .ammo-row {background:#14201c;border-color:#46574e;min-height:54px}
+#shop .shop-foot {background:#0b1413e8;padding:18px 34px;border-color:#46574e}
+#shop #shopClose {background:var(--accent);border:1px solid var(--accent-hi)}
+#shop #shopClose:hover {background:var(--accent-hi)}
+#shop button:focus-visible {outline:2px solid var(--gold-soft);outline-offset:2px}
+@media(max-width:900px){#shop .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#shop .shop-grid{grid-template-columns:1fr}#shop .shop-head,#shop .shop-body,#shop .shop-tabs,#shop .shop-foot{padding-left:14px;padding-right:14px}#shop .shop-tabs button{flex:1 1 40%;padding:9px 6px}#shop .credits{min-width:80px;padding:8px}#shop .shop-panel{min-height:0}}
+
+/* Mercader V4 — tarjetas con iconos, etiquetas de precio y barras de nivel */
+#shop .shop-tabs button b{font-size:14px;margin-right:6px;filter:saturate(.8)}
+#shop .shop-body h3{display:flex;align-items:center;gap:10px;color:var(--gold-soft);letter-spacing:4px;font-size:12px}
+#shop .shop-body h3::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+#shop .card{border-left:3px solid var(--accent);border-radius:3px;box-shadow:0 6px 18px #0006}
+#shop .card.maxed{border-left-color:#6a9a5c}
+#shop .card.locked,#shop .card.owned{opacity:1}
+#shop .card.owned{border-left-color:#6a9a5c}
+.card-top{display:flex;align-items:center;gap:12px}
+.ico{flex:0 0 auto;width:46px;height:46px;display:grid;place-items:center;font-size:24px;border:1px solid var(--line);background:radial-gradient(circle at 30% 25%,#27382f,#0e1614);border-radius:50%;box-shadow:inset 0 0 12px #0008}
+.ico.img{border-radius:4px;background-size:cover;background-position:center;font-size:0}
+.card-top h4{flex:1;margin:0}
+.tag{display:inline-block;font-size:10px;letter-spacing:2px;padding:3px 8px;border:1px solid var(--line);color:var(--gold-soft);background:#0c1715}
+.tag.ok{color:#8fd19a;border-color:#4f8a58}
+.tag.lock{color:#d7a38f;border-color:#80564a}
+.statline{display:flex;gap:6px;flex-wrap:wrap}
+#shop .buy{border-radius:3px;display:flex;justify-content:center;align-items:center;gap:8px}
+#shop .buy.can::before{content:'◈';color:var(--gold-soft)}
+#shop .buy.can:hover{transform:translateY(-1px);box-shadow:0 4px 12px #0007}
+#shop .ammo-row{border-left:3px solid var(--gold);border-radius:3px;grid-template-columns:190px 1fr auto auto}
+#shop .ammo-row b{display:flex;align-items:center;gap:10px}
+#shop .supply-weapon{display:flex;align-items:center;gap:10px;min-width:0}
+#shop .ammo-thumb{width:52px;height:34px;display:flex;align-items:center;justify-content:center;padding:2px 4px;background:linear-gradient(145deg,#0a1210,#18231e);border:1px solid #35453d;border-radius:3px;overflow:hidden;box-shadow:inset 0 0 10px #0006}
+#shop .ammo-thumb img{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 5px #0008)}
+#shop .ammo-bar{border-radius:4px;overflow:hidden;border:1px solid #2c3a33}
+#shop .ammo-bar i{background:linear-gradient(90deg,var(--accent),var(--gold))}
+#shop .chips button{border:1px solid #3d4c45;border-radius:3px}
+#shop .chips button.on{border-color:var(--accent-hi)}
+#shop .shop-tabs button.on{box-shadow:inset 0 -3px var(--gold)}
+@media(max-width:700px){#shop .ammo-row{grid-template-columns:1fr 1fr}}
+
+
+/* Catálogo visual de armas: imágenes referenciales suministradas para identificar cada compra. */
+#shop .weapon-shop-grid {grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+#shop .weapon-card {min-height:330px;gap:12px}
+#shop .weapon-preview {height:148px;display:flex;align-items:center;justify-content:center;padding:10px 12px;background:linear-gradient(145deg,#0a1210,#18231e);border:1px solid #35453d;border-radius:3px;overflow:hidden}
+#shop .weapon-preview img {display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 7px #0009)}
+#shop .weapon-card-title {display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px;flex-wrap:wrap}
+#shop .weapon-card-title h4 {margin:0}
+#shop .weapon-card .statline {margin-top:2px}
+#shop .weapon-card .buy {width:100%;margin-top:auto}
+#shop .weapon-card .weapon-lock-note {margin-top:auto;color:#d9b58c}
+#shop .weapon-owned-note {margin-top:auto;padding:10px 8px;text-align:center;font-size:10px;letter-spacing:1.5px;color:#9bd39e;border:1px solid #426d49;background:#142218}
+#shop .tag.available {color:#a8d4a7;border-color:#426d49}
+@media(max-width:900px){#shop .weapon-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#shop .weapon-shop-grid{grid-template-columns:1fr}#shop .weapon-card{min-height:300px}#shop .weapon-preview{height:155px}}

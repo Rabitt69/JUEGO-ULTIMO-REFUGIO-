@@ -1,0 +1,106 @@
+/* ===== BLOQUE: HUD ===== */
+/* Fundido a negro al pasar de zona */
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:8;transition:opacity .6s}
+
+#hud{position:fixed;inset:0;pointer-events:none;z-index:5;display:none}
+
+/* Barra superior: vida, armadura, oleada */
+.topline{display:flex;align-items:flex-start;gap:20px;padding:24px}
+.stat{width:180px;display:grid;grid-template-columns:1fr auto;gap:6px;font-size:12px}
+.stat label{grid-column:1/-1;letter-spacing:2px;color:#d4ded5}
+.stat b{grid-column:2;grid-row:2;font-size:12px}
+.bar{height:7px;background:#202a26;grid-column:1/2}
+.bar i{display:block;height:100%;width:100%;background:#a84a3c}
+.bar.armor i{background:#568eaa}
+.mission{margin-left:auto;text-align:right;text-shadow:0 2px 5px #000}
+.mission small{display:block;color:#c2cbbf;letter-spacing:3px}
+.mission strong{font-size:20px}
+
+/* Barra inferior: objetivo y arma */
+.bottomline{position:absolute;bottom:25px;left:25px;right:25px;display:flex;justify-content:space-between;align-items:end;text-shadow:0 2px 6px #000}
+.objective{background:#0a1110b8;padding:12px 16px;border-left:3px solid #a84a3c}
+.weapon{text-align:right;background:#0a1110b8;padding:12px 16px}
+.weapon span{display:block;font-size:11px;letter-spacing:2px;color:#c0c9c0}
+.weapon strong{font-size:25px}
+
+/* Mira y marcador de impacto */
+#crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:18px;height:18px}
+#crosshair i,#crosshair b{position:absolute;background:#f2f4e9;box-shadow:0 0 3px #000}
+#crosshair i{width:2px;height:18px;left:8px}
+#crosshair b{height:2px;width:18px;top:8px}
+#hitmarker{position:absolute;left:50%;top:50%;width:25px;height:25px;transform:translate(-50%,-50%);opacity:0}
+#hitmarker:before,#hitmarker:after{content:"";position:absolute;left:12px;top:0;width:1px;height:25px;background:#fff;transform:rotate(45deg)}
+#hitmarker:after{transform:rotate(-45deg)}
+
+/* Mensajes */
+#message{position:absolute;top:19%;width:100%;text-align:center;font-size:18px;letter-spacing:2px;text-shadow:0 2px 6px #000}
+#interactHint{position:absolute;bottom:100px;width:100%;text-align:center;color:var(--gold-soft);text-shadow:0 2px 5px #000}
+
+@media(max-width:600px){
+  .topline{gap:8px;padding:12px}
+  .stat{width:105px}
+  .bottomline{left:10px;right:10px}
+  .mission strong{font-size:14px}
+}
+
+/* Barra de vida del jefe */
+#bossBar{display:none;position:absolute;top:84px;left:50%;transform:translateX(-50%);width:min(520px,70vw);text-align:center;text-shadow:0 2px 6px #000}
+#bossBar small{letter-spacing:5px;font-size:13px;color:#e8c8b8}
+.bar.boss{height:12px;margin-top:5px;border:1px solid #5a2a22;background:#1a0f0e}
+.bar.boss i{background:linear-gradient(#d0583e,#7a1f16);transition:width .15s}
+
+/* Marcador de impacto en la cabeza */
+#hitmarker.head:before,#hitmarker.head:after{background:#ff5a3a;width:2px}
+
+/* Viñeta permanente y destello de daño */
+#vignette,#damage{position:fixed;inset:0;pointer-events:none;z-index:4}
+#vignette{background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+#damage{opacity:0;transition:opacity .25s;background:radial-gradient(ellipse at center,transparent 35%,rgba(170,20,10,.65) 100%)}
+#damage.acid{background:radial-gradient(ellipse at center,transparent 35%,rgba(110,190,30,.6) 100%)}
+
+/* Aviso de coleccionable cercano */
+#sense{position:fixed;left:50%;top:62%;transform:translateX(-50%);color:#ffd36a;letter-spacing:4px;font-size:13px;
+  text-shadow:0 0 12px #c9971f;opacity:0;transition:opacity .4s;pointer-events:none;z-index:6}
+
+/* Panel de rendimiento (F3) */
+#perf{display:none;position:fixed;left:10px;top:10px;margin:0;padding:8px 10px;background:#000a;color:#9fe8a8;font:12px/1.5 monospace;
+  z-index:9;pointer-events:none;white-space:pre}
+
+
+/* Coleccionables: aviso de proximidad y panel compacto a la derecha */
+#sense{position:fixed;left:50%;top:66%;transform:translateX(-50%);color:#ffd36a;letter-spacing:2px;font-size:12px;
+  font-weight:800;text-shadow:0 0 12px #c9971f,0 2px 4px #000;opacity:0;transition:opacity .18s;pointer-events:none;z-index:7}
+#collectiblePanel{display:none;position:fixed;right:18px;top:58%;width:156px;padding:10px 11px;
+  background:linear-gradient(145deg,rgba(7,14,13,.88),rgba(18,28,25,.72));border:1px solid rgba(210,225,207,.25);
+  border-right:3px solid #d6b45a;border-radius:8px;color:#f0f3e9;box-shadow:0 8px 24px #0007;
+  backdrop-filter:blur(5px);pointer-events:none;z-index:7}
+#collectiblePanel.visible{display:block;animation:collectPanelIn .25s ease-out}
+.collectible-head{font-size:9px;letter-spacing:2.5px;color:var(--gold);margin-bottom:8px;font-weight:900}
+.collectible-row{display:flex;align-items:center;gap:7px;min-height:23px;font-size:10px}
+.collectible-row+.collectible-row{margin-top:4px}
+.collectible-dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px;box-shadow:0 0 8px currentColor}
+.collectible-dot.zombie{background:#75d4c4;color:#75d4c4}
+.collectible-dot.mutant{background:#d78b59;color:#d78b59}
+.collectible-label{letter-spacing:1px;color:#d7ded5;flex:1}
+.collectible-row b{font-size:11px;color:#fff;font-variant-numeric:tabular-nums}
+#collectibleToast{position:fixed;right:18px;top:27%;width:156px;padding:9px 11px;display:none;flex-direction:column;gap:4px;
+  background:rgba(7,14,13,.9);border:1px solid rgba(214,180,90,.6);border-radius:8px;color:#fff;
+  box-shadow:0 8px 24px #0008;pointer-events:none;z-index:8}
+#collectibleToast.visible{display:flex;animation:collectPanelIn .22s ease-out}
+#collectibleToast small{font-size:8px;letter-spacing:1.4px;color:var(--gold);font-weight:800}
+#collectibleToast strong{font-size:13px;letter-spacing:1px}
+#collectibleToast span{font-size:9px;color:#b9c5bb;letter-spacing:.6px}
+@keyframes collectPanelIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:600px){
+  #collectiblePanel{right:8px;top:58%;width:128px;padding:8px}
+  #collectibleToast{right:8px;top:25%;width:128px;padding:8px}
+  .collectible-row{font-size:9px}
+}
+
+.collectible-dot.strider{background:#b7a5dc;color:#b7a5dc}
+
+@media(max-width:600px){.collectible-label{font-size:8px;letter-spacing:.35px}#collectiblePanel{width:138px}}
+
+#collectibleStriderRow[style*='display: none']{display:none!important}
+
+.topline,.bottomline{zoom:var(--hud-scale,1)}

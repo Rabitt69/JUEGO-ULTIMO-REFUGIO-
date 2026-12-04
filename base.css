@@ -1,0 +1,20 @@
+/* ===== BLOQUE: BASE ===== */
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#090d10;color:#e9eee9;font-family:Arial,Helvetica,sans-serif}
+canvas{display:block}
+.hidden{display:none!important}
+
+/* Capa a pantalla completa (menú, error, pantalla final) */
+.overlay{
+  position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;overflow-y:auto;
+  background:
+    linear-gradient(90deg,rgba(3,7,9,.96),rgba(5,10,12,.76)),
+    radial-gradient(circle at 70% 40%,#263c37,#090d10);
+}
+
+/* ===== TEMAS DE INTERFAZ (se eligen en el menú; ver js/ui/theme.js) ===== */
+:root{--accent:#a63f34;--accent-hi:#c65343;--gold:#d5b66a;--gold-soft:#e6d8a7;--panel:rgba(9,15,17,.88);--line:#46544c;--bg:#090d10}
+:root[data-theme="industrial"]{--accent:#c27a1e;--accent-hi:#e0932c;--gold:#e8c26a;--gold-soft:#f1dba0;--line:#5a5240}
+:root[data-theme="tactico"]{--accent:#2f6f9f;--accent-hi:#4189bd;--gold:#8fc4e6;--gold-soft:#bfe0f3;--line:#46586a}
+:root[data-theme="toxico"]{--accent:#3f8f4e;--accent-hi:#58b068;--gold:#b6e06a;--gold-soft:#d8f0a8;--line:#476a4c}
+.panel,.shop-panel{border-color:var(--line)}
