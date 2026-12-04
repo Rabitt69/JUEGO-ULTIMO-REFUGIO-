@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Último Refugio | Supervivencia</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/hud.css">
+  <link rel="stylesheet" href="css/shop.css">
+
+  <!-- Three.js: la versión se cambia SOLO aquí -->
+  <!-- Descarga anticipada de Three.js (carga más rápida) -->
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ===== BLOQUE: MENÚ / PAUSA ===== -->
+  <div id="menu" class="overlay">
+    <div class="panel">
+      <p class="eyebrow">MODO SUPERVIVENCIA</p>
+      <h1>ÚLTIMO <span>REFUGIO</span></h1>
+      <p class="subtitle">Elige un escenario y sobrevive a las oleadas.</p>
+      <div class="facts"><span>3 MAPAS</span><span>8 OLEADAS</span><span>PRIMERA PERSONA</span></div>
+      <section id="mapSelector" class="map-selector" aria-label="Seleccionar mapa">
+        <div class="map-selector-title">SELECCIONA UN MAPA</div>
+        <div class="map-selector-grid">
+          <button class="map-card selected" data-map="0" type="button">
+            <span class="map-card-index">01</span><strong>BOSQUE</strong>
+            <small>Pinar, campamento y senderos.</small><em>SELECCIONADO</em>
+          </button>
+          <button class="map-card" data-map="1" type="button" disabled>
+            <span class="map-card-index">02</span><strong>FÁBRICA ABANDONADA</strong>
+            <small>Nave industrial y maquinaria.</small><em>SELECCIONAR</em>
+          </button>
+          <button class="map-card" data-map="2" type="button" disabled>
+            <span class="map-card-index">03</span><strong>ESTACIÓN DE METRO</strong>
+            <small>Andenes y túneles subterráneos.</small><em>SELECCIONAR</em>
+          </button>
+        </div>
+      </section>
+      <div id="difficulty" class="difficulty">
+        <small>DIFICULTAD</small>
+        <div><button data-diff="normal" class="on">NORMAL</button><button data-diff="hard">DIFÍCIL</button></div>
+        <p id="diffNote">Los infectados hacen ×1 de daño.</p>
+      </div>
+<div id="zombieSkinSelector" class="zombie-skin-selector"></div>
+      <button id="startBtn">INICIAR PARTIDA</button>
+      <button id="creditsBtn" class="link">CRÉDITOS Y LICENCIAS</button>
+      <p id="menuHint" class="menu-hint"></p>
+      <small>WASD: mover · Ratón: mirar · Click: disparar/atacar · R: recargar · Shift: correr · Espacio: saltar · C: agacharse · E: siguiente oleada · 1-5: cambiar arma · F: recolectar · B: mercader cercano · M: silenciar · F3: rendimiento</small>
+    </div>
+  </div>
+
+  <!-- ===== BLOQUE: AVISO DE ERROR DE CARGA ===== -->
+  <div id="loadError" class="overlay hidden">
+    <div class="panel">
+      <p class="eyebrow">NO SE PUDO INICIAR</p>
+      <h1 id="loadErrorTitle">ERROR</h1>
+      <p id="loadErrorText" class="story"></p>
+    </div>
+  </div>
+
+  <div id="vignette"></div>
+  <div id="damage"></div>
+  <div id="fade"></div>
+  <pre id="perf"></pre>
+
+  <!-- ===== BLOQUE: HUD ===== -->
+  <div id="hud">
+    <div class="topline">
+      <div class="stat"><label>VIDA</label><div class="bar"><i id="healthBar"></i></div><b id="healthText">100</b></div>
+      <div class="stat"><label>ARMADURA</label><div class="bar armor"><i id="armorBar"></i></div><b id="armorText">50</b></div>
+      <div class="mission"><small id="zoneLabel">BOSQUE</small><strong id="waveLabel">OLEADA 1 / 8</strong><em id="money">CRÉDITOS <b id="moneyText">0</b></em></div>
+    </div>
+    <div class="bottomline">
+      <div class="objective" id="objective">Elimina a los infectados</div>
+      <div class="weapon"><span id="weaponName">PISTOLA</span><strong id="ammo">12 / 48</strong></div>
+    </div>
+    <div id="bossBar"><small id="bossName">INFECTADO ALFA</small><div class="bar boss"><i id="bossFill"></i></div></div>
+    <div id="crosshair"><i></i><b></b></div>
+    <div id="hitmarker"></div>
+    <div id="message"></div>
+    <div id="sense"></div>
+    <aside id="collectiblePanel" aria-live="polite">
+      <div class="collectible-head">HALLAZGOS</div>
+      <div id="collectibleZombieRow" class="collectible-row"><span class="collectible-dot zombie"></span><span class="collectible-label">ZOMBI NORMAL</span><b id="collectibleZombieCount">0/1</b></div>
+      <div id="collectibleStriderRow" class="collectible-row"><span class="collectible-dot strider"></span><span class="collectible-label">STRIDER · BOSQUE</span><b id="collectibleStriderCount">0/1</b></div>
+      <div id="collectibleMutantRow" class="collectible-row"><span class="collectible-dot mutant"></span><span class="collectible-label">ZOMBI MUTANTE</span><b id="collectibleMutantCount">0/1</b></div>
+    </aside>
+    <div id="collectibleToast">
+      <small>COLECCIONABLE RECUPERADO</small>
+      <strong id="collectibleToastName">ZOMBI</strong>
+      <span id="collectibleToastCount">1/3 ENCONTRADOS</span>
+    </div>
+    <div id="interactHint">Pulsa E para iniciar la siguiente oleada</div>
+  </div>
+
+  <!-- ===== BLOQUE: CRÉDITOS Y LICENCIAS ===== -->
+  <div id="credits" class="overlay hidden">
+    <div class="shop-panel credits-panel">
+      <header class="shop-head"><div><p class="eyebrow">ÚLTIMO REFUGIO</p><h2>CRÉDITOS Y LICENCIAS</h2></div></header>
+      <div id="creditsBody" class="shop-body"></div>
+      <footer class="shop-foot"><span></span><button id="creditsClose">CERRAR</button></footer>
+    </div>
+  </div>
+
+  <!-- ===== BLOQUE: TIENDA (se abre con B entre oleadas) ===== -->
+  <div id="shop" class="overlay hidden">
+    <div class="shop-panel">
+      <header class="shop-head">
+        <div><p class="eyebrow">PUESTO DE SUMINISTROS</p><h2>MERCADER</h2></div>
+        <div class="credits">CRÉDITOS<b id="shopMoney">0</b></div>
+      </header>
+      <nav class="shop-tabs" id="shopTabs">
+        <button data-tab="catalog"><b>🔫</b> COMPRAR ARMAS</button>
+        <button data-tab="supplies"><b>🎒</b> SUMINISTROS</button>
+        <button data-tab="weapons"><b>🔧</b> MEJORAS DE ARMA</button>
+        <button data-tab="player"><b>❤</b> SUPERVIVENCIA</button>
+        
+      </nav>
+      <div id="shopBody" class="shop-body"></div>
+      <footer class="shop-foot">
+        <span id="shopMsg"></span>
+        <button id="shopClose">CERRAR · B</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ===== BLOQUE: PANTALLA FINAL ===== -->
+  <div id="endScreen" class="overlay hidden">
+    <div class="panel">
+      <p class="eyebrow">MODO SUPERVIVENCIA</p><h1 id="endTitle">PARTIDA TERMINADA</h1>
+      <p id="endText"></p><button id="restartBtn">VOLVER A SELECCIÓN</button>
+    </div>
+  </div>
+
+  <!-- Diagnóstico de arranque (clásico, no módulo) -->
+  <script>
+    (function () {
+      // RNF-01: Chrome, Firefox, Brave (y derivados) actuales. Se comprueba lo que el juego necesita.
+      var missing = [];
+      if (!(window.HTMLScriptElement && window.HTMLScriptElement.supports && window.HTMLScriptElement.supports('importmap'))) missing.push('mapas de importación (Chrome/Brave/Edge 89+, Firefox 108+)');
+      try { var cv = document.createElement('canvas'); if (!(cv.getContext('webgl2') || cv.getContext('webgl'))) missing.push('WebGL'); } catch (e) { missing.push('WebGL'); }
+      if (!(window.AudioContext || window.webkitAudioContext)) missing.push('Web Audio');
+      if (!('pointerLockElement' in document)) missing.push('bloqueo del puntero');
+      function fail(title, text) {
+        document.getElementById('loadErrorTitle').textContent = title;
+        document.getElementById('loadErrorText').innerHTML = text;
+        document.getElementById('loadError').classList.remove('hidden');
+        document.getElementById('menu').classList.add('hidden');
+      }
+      if (missing.length) {
+        fail('NAVEGADOR NO COMPATIBLE', 'A tu navegador le falta: <b>' + missing.join(', ') + '</b>.<br><br>Usa una versión reciente de <b>Chrome</b>, <b>Firefox</b> o <b>Brave</b>.');
+        return;
+      }
+      if (location.protocol === 'file:') {
+        fail('ABRE EL JUEGO CON UN SERVIDOR',
+          'Estás abriendo <b>index.html</b> directamente (file://) y el navegador bloquea los módulos.<br><br>' +
+          'Usa <b>INICIAR.bat</b> (Windows) / <b>iniciar.sh</b> (Mac/Linux), o la extensión <b>Live Server</b> de VS Code.');
+        return;
+      }
+      setTimeout(function () {
+        if (!window.__ULTIMO_REFUGIO_OK) {
+          fail('NO CARGÓ THREE.JS',
+            'El juego no terminó de cargar. Comprueba tu conexión a internet (Three.js se descarga desde cdn.jsdelivr.net) ' +
+            'y abre la consola del navegador (F12) para ver el error exacto.');
+        }
+      }, 6000);
+    })();
+  </script>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
